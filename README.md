@@ -4,25 +4,7 @@
 
 Hệ thống nhận diện cho camera gia đình, chạy trên một máy Linux trong nhà: **đọc biển số xe Việt Nam**, **cảnh báo theo vùng**, **nhận diện khuôn mặt**, **thống kê người qua lại** (kèm tìm kiếm kiểu “áo trắng”, “xe máy vàng”) và **báo qua Telegram**. Có giao diện web dùng tốt trên cả máy tính lẫn điện thoại (cài được như app) và app cho Android TV.
 
-Mọi xử lý hình ảnh chạy trên máy của bạn. AI trên mạng (OpenRouter) là **tuỳ chọn**, chỉ dùng để đọc lại những biển số khó mà máy không đọc ra.
-
-> Bản này phát triển tiếp từ [tomdo199127/camera-ai-vn](https://github.com/tomdo199127/camera-ai-vn). Phần nhận diện, ghi hình, cảnh báo giữ như bản gốc; khác chủ yếu ở giao diện và logo, xem [Khác gì bản gốc](#khác-gì-bản-gốc).
-
-## Khác gì bản gốc
-
-- **Giao diện mới:** máy tính dùng thanh menu bên trái có biểu tượng; điện thoại dùng thanh tab nổi dưới đáy và menu trượt lên; bộ màu, nút, ô nhập, thẻ, hộp thoại, trang đăng nhập làm lại; chế độ sáng / tối theo máy. Chi tiết ở mục [Giao diện](#giao-diện).
-- **Logo mới** (khung quét quanh ống kính) dùng chung cho web, app cài trên điện thoại, iPhone và app Android TV (biểu tượng đủ cỡ, banner màn hình chính). Tất cả vẽ từ một file: `scripts/make_icons.py`.
-- **Sửa lỗi giao diện:** tên camera trong lịch trình biển số không còn bị viền như ô nhập; thanh trên và trang đăng nhập có màu nền dự phòng cho WebView cũ trên TV.
-- **Cài và cập nhật từ repo này** (`dongphuongman/camera-ai`). Cấu trúc thư mục, cấu hình `.env`, dữ liệu và dịch vụ giống hệt bản gốc, nên chuyển qua lại không mất gì.
-
-**Đang chạy bản gốc, muốn chuyển sang bản này:** trên máy chủ chạy
-
-```bash
-git -C ~/lpr-server remote set-url origin https://github.com/dongphuongman/camera-ai.git
-curl -fsSL https://raw.githubusercontent.com/dongphuongman/camera-ai/main/deploy/install.sh | bash
-```
-
-Camera, cấu hình, dữ liệu, tài khoản được giữ nguyên. Muốn quay về bản gốc thì đổi lại link `remote set-url` và chạy lệnh cài của bản gốc.
+Mọi xử lý hình ảnh chạy trên máy của bạn. AI (OpenRouter) là **tuỳ chọn**, chỉ dùng để đọc lại những biển số khó mà máy không đọc ra.
 
 ## Ảnh màn hình
 
@@ -52,7 +34,7 @@ Camera, cấu hình, dữ liệu, tài khoản được giữ nguyên. Muốn qu
 
 | Trang | Làm gì |
 |---|---|
-| **Xem** | Lưới xem trực tiếp mọi camera vừa khít màn hình, phóng to một camera, toàn màn hình; chế độ TV (`?tv=1`) điều khiển bằng phím mũi tên trên remote |
+| **Xem** | Lưới xem trực tiếp mọi camera vừa khít màn hình, phóng to một camera, toàn màn hình; chế độ TV điều khiển bằng phím mũi tên trên remote |
 | **Biển số** | Dòng thời gian mọi thứ hệ thống thấy: biển số, người quen, người lạ, cảnh báo vùng. Danh sách xe theo biển (xe máy 2 dòng, ô tô), lịch sử ra vào của từng xe, sửa biển đọc sai, đánh dấu biển cần **theo dõi** (báo Telegram mỗi lần xuất hiện) |
 | **Cảnh báo** | Vẽ vùng trên hình camera, báo khi có người / xe máy / ô tô / chó mèo đi vào, theo khung giờ. Tìm theo mô tả: “áo trắng”, “ô tô đỏ”, “nữ”, “con chó” |
 | **Khuôn mặt** | Thêm ảnh người nhà để nhận ra; người lạ được gom lại để đặt tên sau |
@@ -67,7 +49,7 @@ Camera, cấu hình, dữ liệu, tài khoản được giữ nguyên. Muốn qu
 - **Điện thoại:** thanh tab nổi dưới đáy màn hình (**Xem, Biển số, Cảnh báo, Khuôn mặt, Thêm**). **Thêm** mở menu trượt lên gồm Camera, Cài đặt, Người dùng, Đổi mật khẩu, Đăng xuất. Ảnh chi tiết và các hộp chỉnh sửa cũng trượt lên từ dưới; nút và ô nhập đủ lớn để chạm bằng ngón tay.
 - **Cài như app:** iPhone mở web bằng Safari → nút Chia sẻ → **Thêm vào MH chính**; Android mở bằng Chrome → menu ⋮ → **Cài đặt ứng dụng**. App mở toàn màn hình, có biểu tượng Camera AI riêng.
 - **Chế độ sáng / tối** theo cài đặt của máy.
-- **Android TV:** app trong thư mục `android-tv` mở trang Xem toàn màn hình, điều khiển bằng remote; hoặc mở web trên trình duyệt TV với `?tv=1`.
+- **Android TV:** app trong thư mục `android-tv` mở trang Xem toàn màn hình, điều khiển bằng remote; hoặc mở web trên trình duyệt TV.
 
 Camera dùng được: mọi camera có **RTSP** hoặc **ONVIF**, như Dahua, KBVision, Imou, Hikvision, HiLook, EZVIZ, TP-Link Tapo / VIGI, Reolink, Uniview, kể cả qua đầu ghi. Camera **Xiaomi** dùng được qua [go2rtc](https://github.com/AlexxIT/go2rtc) (đăng nhập tài khoản Xiaomi, xem cuối mục *Thêm camera*).
 
@@ -236,7 +218,7 @@ journalctl --user -u lpr-worker -f
 
 ## Giấy phép
 
-Mã nguồn phát hành theo giấy phép **MIT** (xem [LICENSE](LICENSE)), giữ nguyên bản quyền của tác giả bản gốc [camera-ai-vn](https://github.com/tomdo199127/camera-ai-vn). Giấy phép này chỉ áp dụng cho mã nguồn trong repo, không áp dụng cho các model AI bên dưới.
+Mã nguồn phát hành theo giấy phép **MIT** 
 
 ## Model và giấy phép của model
 
