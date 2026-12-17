@@ -1,14 +1,14 @@
 # Cài / cập nhật Camera AI trên Windows 10 / 11, chạy trong Ubuntu của WSL2.
 #
 # Mở PowerShell bằng quyền Administrator (chuột phải nút Start → Terminal (Admin)) rồi chạy:
-#   irm https://raw.githubusercontent.com/tomdo199127/camera-ai-vn/main/deploy/install-windows.ps1 | iex
+#   irm https://raw.githubusercontent.com/dongphuongman/camera-ai/main/deploy/install-windows.ps1 | iex
 #
 # Lần đầu, nếu máy chưa có WSL / Ubuntu, script cài chúng rồi dừng: khởi động lại máy nếu được hỏi, mở Ubuntu tạo
 # tài khoản Linux, sau đó chạy lại đúng lệnh trên. Chạy lại bất cứ lúc nào để cập nhật; cấu hình, dữ liệu được giữ nguyên.
 & {
   $ErrorActionPreference = 'Stop'
   $env:WSL_UTF8 = '1'   # wsl.exe in ra UTF-8 thay vì UTF-16
-  $RawBase = 'https://raw.githubusercontent.com/tomdo199127/camera-ai-vn/main/deploy'
+  $RawBase = 'https://raw.githubusercontent.com/dongphuongman/camera-ai/main/deploy'
   $DefaultDistro = 'Ubuntu-24.04'
   $TaskName = 'Camera AI'
   $AppDir = Join-Path $env:ProgramData 'CameraAI'

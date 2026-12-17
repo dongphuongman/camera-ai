@@ -6,6 +6,24 @@ Hệ thống nhận diện cho camera gia đình, chạy trên một máy Linux 
 
 Mọi xử lý hình ảnh chạy trên máy của bạn. AI trên mạng (OpenRouter) là **tuỳ chọn**, chỉ dùng để đọc lại những biển số khó mà máy không đọc ra.
 
+> Bản này phát triển tiếp từ [tomdo199127/camera-ai-vn](https://github.com/tomdo199127/camera-ai-vn). Phần nhận diện, ghi hình, cảnh báo giữ như bản gốc; khác chủ yếu ở giao diện và logo, xem [Khác gì bản gốc](#khác-gì-bản-gốc).
+
+## Khác gì bản gốc
+
+- **Giao diện mới:** máy tính dùng thanh menu bên trái có biểu tượng; điện thoại dùng thanh tab nổi dưới đáy và menu trượt lên; bộ màu, nút, ô nhập, thẻ, hộp thoại, trang đăng nhập làm lại; chế độ sáng / tối theo máy. Chi tiết ở mục [Giao diện](#giao-diện).
+- **Logo mới** (khung quét quanh ống kính) dùng chung cho web, app cài trên điện thoại, iPhone và app Android TV (biểu tượng đủ cỡ, banner màn hình chính). Tất cả vẽ từ một file: `scripts/make_icons.py`.
+- **Sửa lỗi giao diện:** tên camera trong lịch trình biển số không còn bị viền như ô nhập; thanh trên và trang đăng nhập có màu nền dự phòng cho WebView cũ trên TV.
+- **Cài và cập nhật từ repo này** (`dongphuongman/camera-ai`). Cấu trúc thư mục, cấu hình `.env`, dữ liệu và dịch vụ giống hệt bản gốc, nên chuyển qua lại không mất gì.
+
+**Đang chạy bản gốc, muốn chuyển sang bản này:** trên máy chủ chạy
+
+```bash
+git -C ~/lpr-server remote set-url origin https://github.com/dongphuongman/camera-ai.git
+curl -fsSL https://raw.githubusercontent.com/dongphuongman/camera-ai/main/deploy/install.sh | bash
+```
+
+Camera, cấu hình, dữ liệu, tài khoản được giữ nguyên. Muốn quay về bản gốc thì đổi lại link `remote set-url` và chạy lệnh cài của bản gốc.
+
 ## Ảnh màn hình
 
 > Biển số trong ảnh demo được che một nửa, ảnh camera ở trang Cảnh báo được làm mờ để bảo vệ quyền riêng tư.
@@ -82,7 +100,7 @@ Camera (RTSP / ONVIF / Xiaomi) ──► go2rtc ──► worker ──► SQLit
 Trên máy chủ Ubuntu / Debian, đăng nhập bằng user thường (không dùng root) và chạy **một lệnh**:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tomdo199127/camera-ai-vn/main/deploy/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/dongphuongman/camera-ai/main/deploy/install.sh | bash
 ```
 
 Script sẽ:
@@ -107,7 +125,7 @@ Nếu máy bật tường lửa `ufw`, mở cổng web cho mạng trong nhà:
 sudo ufw allow from 192.168.1.0/24 to any port 8080 proto tcp
 ```
 
-Muốn tự tải mã về trước thì `git clone https://github.com/tomdo199127/camera-ai-vn.git ~/lpr-server` rồi chạy `bash ~/lpr-server/deploy/install.sh`, kết quả như nhau.
+Muốn tự tải mã về trước thì `git clone https://github.com/dongphuongman/camera-ai.git ~/lpr-server` rồi chạy `bash ~/lpr-server/deploy/install.sh`, kết quả như nhau.
 
 ### Cài trên Windows 10 / 11
 
@@ -116,7 +134,7 @@ Hệ thống chạy trong **Ubuntu của WSL2** (Linux chạy bên trong Windows
 Mở **Terminal (Admin)** (chuột phải nút Start → *Terminal (Admin)* hoặc *Windows PowerShell (Admin)*) và chạy **một lệnh**:
 
 ```powershell
-irm https://raw.githubusercontent.com/tomdo199127/camera-ai-vn/main/deploy/install-windows.ps1 | iex
+irm https://raw.githubusercontent.com/dongphuongman/camera-ai/main/deploy/install-windows.ps1 | iex
 ```
 
 - **Máy chưa có WSL:** lần chạy đầu chỉ cài WSL2 và Ubuntu 24.04 rồi dừng. Khởi động lại máy nếu Windows yêu cầu, mở *Ubuntu* từ menu Start, đặt tên và mật khẩu cho tài khoản Linux, rồi **chạy lại đúng lệnh trên**.
@@ -203,7 +221,7 @@ Không nên mở cổng trên router. Hai cách an toàn:
 
 ```bash
 # cập nhật lên bản mới (cấu hình, dữ liệu, camera giữ nguyên): chạy lại đúng lệnh cài
-curl -fsSL https://raw.githubusercontent.com/tomdo199127/camera-ai-vn/main/deploy/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/dongphuongman/camera-ai/main/deploy/install.sh | bash
 
 # xem trạng thái, nhật ký
 systemctl --user status go2rtc lpr-worker lpr-web lpr-ai lpr-search lpr-recorder
@@ -218,7 +236,7 @@ journalctl --user -u lpr-worker -f
 
 ## Giấy phép
 
-Mã nguồn phát hành theo giấy phép **MIT** (xem [LICENSE](LICENSE)). Giấy phép này chỉ áp dụng cho mã nguồn trong repo, không áp dụng cho các model AI bên dưới.
+Mã nguồn phát hành theo giấy phép **MIT** (xem [LICENSE](LICENSE)), giữ nguyên bản quyền của tác giả bản gốc [camera-ai-vn](https://github.com/tomdo199127/camera-ai-vn). Giấy phép này chỉ áp dụng cho mã nguồn trong repo, không áp dụng cho các model AI bên dưới.
 
 ## Model và giấy phép của model
 

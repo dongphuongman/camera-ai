@@ -2,13 +2,13 @@
 # Cài đặt / cập nhật Camera AI. Chạy bằng user thường (KHÔNG chạy bằng root / sudo).
 #
 # Cài mới hoặc cập nhật, chỉ một lệnh:
-#   curl -fsSL https://raw.githubusercontent.com/tomdo199127/camera-ai-vn/main/deploy/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/dongphuongman/camera-ai/main/deploy/install.sh | bash
 #
 # Script tự cài gói hệ thống còn thiếu (git, curl, ffmpeg, python3; sẽ hỏi mật khẩu sudo), tải mã về ~/lpr-server,
 # cài thư viện, model AI, bật các dịch vụ. Chạy lại bất cứ lúc nào để cập nhật: cấu hình, dữ liệu, camera được giữ nguyên.
 set -euo pipefail
 
-REPO_URL="${LPR_REPO:-https://github.com/tomdo199127/camera-ai-vn.git}"
+REPO_URL="${LPR_REPO:-https://github.com/dongphuongman/camera-ai.git}"
 DIR="$HOME/lpr-server"   # các service systemd trỏ tới đây
 
 if [ "$(id -u)" = 0 ]; then
