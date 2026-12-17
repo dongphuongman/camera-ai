@@ -196,7 +196,8 @@ function applyAccount() {
   document.querySelectorAll("[data-nav]").forEach((a) => (a.hidden = !can(a.dataset.nav)));
   document.querySelectorAll("[data-account]").forEach((b) => (b.hidden = me.open));
   document.querySelectorAll("[data-logout]").forEach((b) => (b.hidden = me.open));
-  document.querySelector(".topbar [data-account]").textContent = me.username;
+  document.querySelector(".topbar [data-account]").innerHTML =
+    `<i class="avatar-sm">${esc((me.username || "?").slice(0, 1).toUpperCase())}</i><span><b>${esc(me.username)}</b><small>Đổi mật khẩu</small></span>`;
   if (APP) {
     APP_HIDDEN.forEach((p) => document.querySelectorAll(`[data-nav="${p}"]`).forEach((a) => (a.hidden = true)));
     document.querySelectorAll("[data-account], [data-nav-more]").forEach((b) => (b.hidden = true));

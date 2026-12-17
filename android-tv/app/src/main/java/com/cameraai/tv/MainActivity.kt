@@ -154,7 +154,7 @@ class MainActivity : Activity() {
         errorBox = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setBackgroundColor(0xFF1A1D23.toInt())
+            setBackgroundColor(0xFF0C0E13.toInt())
             visibility = View.GONE
             addView(errorText, LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(24) })
             val row = LinearLayout(this@MainActivity).apply { gravity = Gravity.CENTER }
@@ -169,7 +169,7 @@ class MainActivity : Activity() {
 
     private fun setupWeb() {
         CookieManager.getInstance().setAcceptCookie(true)
-        web.setBackgroundColor(0xFF1A1D23.toInt())
+        web.setBackgroundColor(0xFF0C0E13.toInt())
         web.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true

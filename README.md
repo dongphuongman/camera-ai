@@ -1,6 +1,8 @@
+<p align="center"><img src="docs/logo.svg" width="96" height="96" alt="Camera AI"></p>
+
 # Camera AI
 
-Hệ thống nhận diện cho camera gia đình, chạy trên một máy Linux trong nhà: **đọc biển số xe Việt Nam**, **cảnh báo theo vùng**, **nhận diện khuôn mặt**, **thống kê người qua lại** (kèm tìm kiếm kiểu “áo trắng”, “xe máy vàng”) và **báo qua Telegram**. Có giao diện web dùng tốt trên điện thoại (cài được như app).
+Hệ thống nhận diện cho camera gia đình, chạy trên một máy Linux trong nhà: **đọc biển số xe Việt Nam**, **cảnh báo theo vùng**, **nhận diện khuôn mặt**, **thống kê người qua lại** (kèm tìm kiếm kiểu “áo trắng”, “xe máy vàng”) và **báo qua Telegram**. Có giao diện web dùng tốt trên cả máy tính lẫn điện thoại (cài được như app) và app cho Android TV.
 
 Mọi xử lý hình ảnh chạy trên máy của bạn. AI trên mạng (OpenRouter) là **tuỳ chọn**, chỉ dùng để đọc lại những biển số khó mà máy không đọc ra.
 
@@ -8,7 +10,7 @@ Mọi xử lý hình ảnh chạy trên máy của bạn. AI trên mạng (OpenR
 
 > Biển số trong ảnh demo được che một nửa, ảnh camera ở trang Cảnh báo được làm mờ để bảo vệ quyền riêng tư.
 
-**Biển số**: các xe đã đọc được, kèm ảnh biển cắt ra và nguồn đọc (OCR trên máy, AI đọc, người dùng sửa)
+**Biển số**: các xe đã đọc được, kèm ảnh biển cắt ra và nguồn đọc (AI-Local / OCR trên máy, AI-cloud đọc lại, người dùng sửa)
 
 ![Trang Biển số](docs/screenshots/bien-so.jpg)
 
@@ -24,18 +26,30 @@ Mọi xử lý hình ảnh chạy trên máy của bạn. AI trên mạng (OpenR
 
 ![Trang Cài đặt](docs/screenshots/cai-dat.jpg)
 
+**Trên điện thoại**: thanh tab dưới đáy, bộ lọc thu gọn, chi tiết trượt lên từ dưới
+
+![Giao diện điện thoại](docs/screenshots/dien-thoai.jpg)
+
 ## Tính năng
 
 | Trang | Làm gì |
 |---|---|
 | **Xem** | Lưới xem trực tiếp mọi camera vừa khít màn hình, phóng to một camera, toàn màn hình; chế độ TV (`?tv=1`) điều khiển bằng phím mũi tên trên remote |
-| **Nhận diện** | Dòng thời gian mọi thứ hệ thống thấy: biển số, người quen, người lạ, cảnh báo vùng. Danh sách xe theo biển (xe máy 2 dòng, ô tô), lịch sử ra vào của từng xe, sửa biển đọc sai, đánh dấu biển cần **theo dõi** (báo Telegram mỗi lần xuất hiện) |
+| **Biển số** | Dòng thời gian mọi thứ hệ thống thấy: biển số, người quen, người lạ, cảnh báo vùng. Danh sách xe theo biển (xe máy 2 dòng, ô tô), lịch sử ra vào của từng xe, sửa biển đọc sai, đánh dấu biển cần **theo dõi** (báo Telegram mỗi lần xuất hiện) |
 | **Cảnh báo** | Vẽ vùng trên hình camera, báo khi có người / xe máy / ô tô / chó mèo đi vào, theo khung giờ. Tìm theo mô tả: “áo trắng”, “ô tô đỏ”, “nữ”, “con chó” |
 | **Khuôn mặt** | Thêm ảnh người nhà để nhận ra; người lạ được gom lại để đặt tên sau |
 | **Xem lại** | Ghi hình liên tục (file 1 phút, chép nguyên luồng nên gần như không tốn CPU), xem lại trên web / điện thoại với thanh thời gian kéo để tua như app camera, nút **Trực tiếp** xem luồng camera ngay trên trang (độ trễ ~1–2 giây, có tiếng), phát liền mạch qua các phút, lưới ảnh thu nhỏ theo giờ → phút đánh dấu phút có nhiều thay đổi, tua nhanh tới 16×, tải đoạn video; mở thẳng video từ một lần nhận diện / cảnh báo |
 | **Camera** | Thêm camera ngay trên web (có hướng dẫn lấy link RTSP từng hãng), bật / tắt tính năng cho từng camera |
 | **Cài đặt** | Telegram, giờ gửi cảnh báo, dung lượng tối đa cho video ghi hình, AI, thiết bị đang đăng nhập |
 | **Người dùng** | Tài khoản cho người nhà, chọn trang và camera mỗi người được xem; xem thiết bị đang đăng nhập, đăng xuất từ xa hoặc khoá |
+
+### Giao diện
+
+- **Máy tính:** menu nằm ở thanh bên trái, có biểu tượng cho từng trang; nhóm **Quản lý** gồm Camera, Cài đặt, Người dùng. Dưới cùng thanh bên là tài khoản đang đăng nhập (bấm để đổi mật khẩu) và nút **Đăng xuất**. Màn hình hẹp hơn (máy tính bảng) dùng thanh menu nằm trên.
+- **Điện thoại:** thanh tab nổi dưới đáy màn hình (**Xem, Biển số, Cảnh báo, Khuôn mặt, Thêm**). **Thêm** mở menu trượt lên gồm Camera, Cài đặt, Người dùng, Đổi mật khẩu, Đăng xuất. Ảnh chi tiết và các hộp chỉnh sửa cũng trượt lên từ dưới; nút và ô nhập đủ lớn để chạm bằng ngón tay.
+- **Cài như app:** iPhone mở web bằng Safari → nút Chia sẻ → **Thêm vào MH chính**; Android mở bằng Chrome → menu ⋮ → **Cài đặt ứng dụng**. App mở toàn màn hình, có biểu tượng Camera AI riêng.
+- **Chế độ sáng / tối** theo cài đặt của máy.
+- **Android TV:** app trong thư mục `android-tv` mở trang Xem toàn màn hình, điều khiển bằng remote; hoặc mở web trên trình duyệt TV với `?tv=1`.
 
 Camera dùng được: mọi camera có **RTSP** hoặc **ONVIF**, như Dahua, KBVision, Imou, Hikvision, HiLook, EZVIZ, TP-Link Tapo / VIGI, Reolink, Uniview, kể cả qua đầu ghi. Camera **Xiaomi** dùng được qua [go2rtc](https://github.com/AlexxIT/go2rtc) (đăng nhập tài khoản Xiaomi, xem cuối mục *Thêm camera*).
 
@@ -85,7 +99,7 @@ Cài xong, mở web tại `http://<IP máy chủ>:8080` và đăng nhập bằng
 |---|---|
 | `admin` | `123456Aa@` |
 
-> **Đổi mật khẩu ngay sau khi đăng nhập lần đầu** (menu **Thêm → Đổi mật khẩu**), nhất là trước khi mở cho xem từ xa. Ai biết mật khẩu mặc định đều xem được camera của bạn. Thêm tài khoản cho người nhà ở **Thêm → Người dùng**: chọn được trang và camera mỗi người được xem.
+> **Đổi mật khẩu ngay sau khi đăng nhập lần đầu** (trên máy tính bấm tên tài khoản ở góc dưới thanh menu bên trái; trên điện thoại vào **Thêm → Đổi mật khẩu**), nhất là trước khi mở cho xem từ xa. Ai biết mật khẩu mặc định đều xem được camera của bạn. Thêm tài khoản cho người nhà ở trang **Người dùng** (trên điện thoại: **Thêm → Người dùng**): chọn được trang và camera mỗi người được xem.
 
 Nếu máy bật tường lửa `ufw`, mở cổng web cho mạng trong nhà:
 
@@ -200,6 +214,7 @@ journalctl --user -u lpr-worker -f
 - **Camera báo “Mất kết nối”**: thử link bằng VLC trên máy cùng mạng; kiểm tra IP camera có đổi không (dùng **Đổi link** trên thẻ camera).
 - **CPU cao**: tắt bớt tính năng ở camera không cần (khuôn mặt, người qua lại), dùng luồng phụ cho camera không đọc biển số.
 - Các ngưỡng nhận diện chỉnh trong `.env` (xem `.env.example`), sau đó `systemctl --user restart lpr-worker`.
+- **Logo và biểu tượng** (favicon, biểu tượng app điện thoại, biểu tượng và banner app Android TV) vẽ từ một bản SVG trong `scripts/make_icons.py`. Đổi logo thì sửa file này rồi chạy `uv run --with cairosvg python scripts/make_icons.py` trên máy dev (cần thư viện cairo).
 
 ## Giấy phép
 
